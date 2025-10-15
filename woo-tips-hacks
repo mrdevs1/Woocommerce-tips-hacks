@@ -1,0 +1,24 @@
+<?php
+
+/* Change Add to Cart text on shop page */
+add_filter('woocommerce_product_single_add_to_cart_text', 'woocommerce_custom_add_to_cart_text');
+ 
+function woocommerce_custom_add_to_cart_text() {
+return __('Order Now', 'woocommerce');
+}
+// Woocommerce product comment section
+function display_comments() {
+    if (is_shop()) {
+        wp_list_comments(array( 'format' => 'html5' ));
+    }
+}
+add_action('woocommerce_after_shop_loop', 'display_comments');
+
+
+
+$args = array(
+    'reply_text' => 'Reply <span>&darr;</span>',
+    'depth'      => '1',
+    'max_depth'  => '5'
+);
+comment_reply_link( $args ); 
